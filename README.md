@@ -2,7 +2,6 @@
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 33 Passed](https://img.shields.io/badge/tests-33%20passed-brightgreen.svg)](tests/)
 [![Dashboard: Streamlit](https://img.shields.io/badge/dashboard-Streamlit-FF4B4B.svg)](https://streamlit.io/)
 
 **RideGT** is an interactive, multi-agent computational platform and simulation dashboard modeling strategic competition, network congestion, repeated collusion, and regulatory mechanisms in urban ride-sharing ecosystems (e.g., human-driven platforms like Uber/Lyft alongside autonomous robotaxi fleets like Waymo).
@@ -151,7 +150,7 @@ RideGT uses [`uv`](https://docs.astral.sh/uv/) for high-speed, reproducible Pyth
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/RideGT.git
+git clone https://github.com/dnmanamperi/RideGT
 cd RideGT
 ```
 
