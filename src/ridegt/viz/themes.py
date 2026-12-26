@@ -12,19 +12,21 @@ BG_DARK = "#0F172A"          # Deep Slate
 
 
 def apply_ridegt_theme(fig: go.Figure, title: str = "") -> go.Figure:
-    """Apply consistent styling across all RideGT interactive plots."""
+    """Apply consistent styling across all RideGT interactive plots with dark & light theme resilience."""
     fig.update_layout(
-        title=dict(text=f"<b>{title}</b>", font=dict(size=16, family="sans-serif")),
-        template="plotly_white",
-        margin=dict(l=40, r=40, t=50, b=40),
+        title=dict(
+            text=f"<b>{title}</b>",
+            font=dict(size=16, family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"),
+        ),
+        margin=dict(l=50, r=40, t=60, b=50),
         hovermode="closest",
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=1.02,
             xanchor="right",
-            x=1,
-            bgcolor="rgba(255, 255, 255, 0.8)",
+            x=1.0,
+            bgcolor="rgba(0, 0, 0, 0)",
         ),
         font=dict(family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"),
     )
