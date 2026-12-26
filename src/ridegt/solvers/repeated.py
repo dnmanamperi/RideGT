@@ -138,6 +138,31 @@ def _clip_polygon_with_halfplane(
     return np.array(clipped) if clipped else np.zeros((0, 2))
 
 
+def _compute_2d_convex_hull(points: np.ndarray) -> np.ndarray:
+    """Safely compute 2D convex hull vertices, handling degenerate/collinear points without QhullError."""
+    if len(points) == 0:
+        return np.zeros((0, 2))
+    # Deduplicate points up to numerical tolerance
+    unique_pts = np.unique(np.round(points, decimals=6), axis=0)
+    if len(unique_pts) < 3:
+        return unique_pts
+
+    # Check linear rank (span dimension)
+    diff = unique_pts - unique_pts[0]
+    rank = np.linalg.matrix_rank(diff, tol=1e-5)
+    if rank < 2:
+        # Collinear: return endpoints
+        proj = np.dot(diff, diff[np.argmax(np.linalg.norm(diff, axis=1))])
+        order = np.argsort(proj)
+        return unique_pts[order[[0, -1]]]
+
+    try:
+        hull = ConvexHull(unique_pts)
+        return unique_pts[hull.vertices]
+    except Exception:
+        return unique_pts
+
+
 def compute_folk_theorem_geometry(
     A: np.ndarray,
     B: np.ndarray,
@@ -153,11 +178,7 @@ def compute_folk_theorem_geometry(
     unique_pts = np.unique(np.array(pts), axis=0)
 
     # Convex hull of V
-    if len(unique_pts) >= 3:
-        hull = ConvexHull(unique_pts)
-        feasible_hull = unique_pts[hull.vertices]
-    else:
-        feasible_hull = unique_pts
+    feasible_hull = _compute_2d_convex_hull(unique_pts)
 
     # Security bounds
     m_A, m_B = compute_pure_minmax(A, B)
@@ -176,12 +197,8 @@ def compute_folk_theorem_geometry(
     clipped = _clip_polygon_with_halfplane(feasible_hull, np.array([1.0, 0.0]), mu_A)
     clipped = _clip_polygon_with_halfplane(clipped, np.array([0.0, 1.0]), mu_B)
 
-    # Re-order vertices clockwise/counter-clockwise if needed
-    if len(clipped) >= 3:
-        ir_hull = ConvexHull(clipped)
-        ir_vertices = clipped[ir_hull.vertices]
-    else:
-        ir_vertices = clipped
+    # Re-order vertices clockwise/counter-clockwise safely
+    ir_vertices = _compute_2d_convex_hull(clipped)
 
     return FolkTheoremGeometry(
         pure_payoffs=pts,
