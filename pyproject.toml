@@ -1,0 +1,22 @@
+[project]
+name = "ridegt"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Dileesha Nirmal Manamperi", email = "155967201+dnmanamperi@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.3.0",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+ridegt = "ridegt:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
