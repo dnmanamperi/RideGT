@@ -1,5 +1,6 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[12pt,onecolumn,journal]{IEEEtran}
 \IEEEoverridecommandlockouts
+
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -8,31 +9,53 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc, backgrounds, fit}
 
 \def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
     T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
 
 \begin{document}
 
-\title{RideGT: A Game-Theoretic Framework for Multi-Platform Ride-Hailing Market Equilibrium and Mechanism Design}
+% =========================================================================
+% PAGE 1: TOPIC & COVER PAGE
+% =========================================================================
+\title{\LARGE\bfseries RideGT: A Game-Theoretic Framework for Multi-Platform Ride-Hailing Market Equilibrium and Mechanism Design}
 
 \author{
-\IEEEauthorblockN{RideGT Research \& Engineering Team}
+\IEEEauthorblockN{RideGT Research \& Engineering Team}\\
 \IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
 \textit{Autonomous Mobility \& Market Design Laboratory}\\
 Email: team@ridegt.internal}
 }
 
 \maketitle
+\thispagestyle{empty}
+
+\vspace{1.5cm}
 
 \begin{abstract}
 Urban on-demand mobility markets exhibit complex multi-agent strategic dynamics characterized by cross-platform driver multihoming, rider surge sensitivity, route congestion externalities, spatial mismatch, and informational asymmetry. This paper presents RideGT, a comprehensive, modular game-theoretic modeling and computational simulation platform for urban ride-hailing networks. RideGT formalizes, implements, and evaluates six foundational game-theoretic paradigms spanning nine operational modules: Bertrand-Nash pricing with cross-nested logit rider demand, extensive-form inspection-dispatch signaling games with Subgame Perfect Nash Equilibrium (SPNE) and Perfect Bayesian Equilibrium (PBE), multi-commodity Wardrop user equilibrium and system-optimal flow over road networks via Frank-Wolfe convex optimization, repeated platform-driver interactions with grim trigger cooperation enforcement, adaptive no-regret learning dynamics (Regret Matching and Q-learning), Vickrey-Clarke-Groves (VCG) truthful surge allocation with marginal-cost Pigouvian congestion pricing, and characteristic-function cooperative profit games solved via Linear Programming (LP) Core and exact Shapley value imputation. We formalize the complete mathematical foundations for each module, specify the algorithmic computational pipelines, and validate performance over simulated topologies including the classic Braess paradox network. Our findings illustrate that decentralized selfish routing incurs a Price of Anarchy up to 1.108 which is completely mitigated by marginal-cost Pigouvian tolls, that VCG mechanisms ensure dominant-strategy incentive compatibility at the expense of budget balance, and that cooperative consortiums unlock superadditive core allocations stabilizing driver multihoming coalitions.
 \end{abstract}
 
+\vspace{1cm}
+
 \begin{IEEEkeywords}
 Game Theory, Ride-Hailing Platforms, Wardrop User Equilibrium, Price of Anarchy, Mechanism Design, VCG Auction, Shapley Value, Reinforcement Learning, Frank-Wolfe Algorithm.
 \end{IEEEkeywords}
+
+\clearpage
+
+% =========================================================================
+% PAGE 2: CONTENT (TABLE OF CONTENTS) PAGE
+% =========================================================================
+\pagestyle{plain}
+\tableofcontents
+
+\clearpage
+
+% =========================================================================
+% PAGE 3 ONWARDS: MAIN REPORT CONTENT (SINGLE COLUMN IEEE FORMAT)
+% =========================================================================
 
 \section{Introduction}
 \IEEEPARstart{O}{ver} the past decade, urban ride-hailing platforms (e.g., Uber, Lyft, Grab, Didi) have fundamentally transformed municipal passenger transportation. Despite their operational ubiquity, these two-sided markets suffer from acute socio-technical friction: deadheading waste, driver attrition, spatial undersupply in peripheral zones, and severe congestion externalities imposed on public thoroughfares~\cite{b1,b2}. 
@@ -50,36 +73,37 @@ To address these challenges, we introduce \textbf{RideGT}, an open-source, mathe
     \item \textbf{Cooperative Coalitions \& Profit Allocation (M6):} Characteristic function games, Core existence verification via dual linear programming, and axiomatic Shapley value profit distribution.
 \end{enumerate}
 
-\begin{figure*}[!t]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-    node distance=0.8cm and 0.6cm,
-    block/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=3pt, text width=3.2cm, minimum height=1.1cm, align=center, font=\scriptsize\bfseries},
-    core/.style={rectangle, draw=red!70!black, fill=red!5, rounded corners=3pt, text width=3.5cm, minimum height=1.1cm, align=center, font=\scriptsize\bfseries},
-    dash/.style={rectangle, draw=green!60!black, fill=green!5, rounded corners=3pt, text width=3.8cm, minimum height=1.1cm, align=center, font=\scriptsize\bfseries},
+    node distance=0.9cm and 1.2cm,
+    block/.style={rectangle, draw=blue!70!black, fill=blue!5, rounded corners=4pt, text width=4.8cm, minimum height=1.1cm, align=center, font=\footnotesize\bfseries},
+    core/.style={rectangle, draw=red!70!black, fill=red!5, rounded corners=4pt, text width=4.8cm, minimum height=1.1cm, align=center, font=\footnotesize\bfseries},
+    dash/.style={rectangle, draw=green!60!black, fill=green!5, rounded corners=4pt, text width=5.2cm, minimum height=1.1cm, align=center, font=\footnotesize\bfseries},
     arrow/.style={-Latex, thick, color=gray!80!black}
 ]
     \node[block] (m1) {Non-Cooperative Games\\ \mdseries (M1A Bertrand, M1B Tree, M1C Bayes)};
     \node[block, right=of m1] (m2) {Spatial Traffic Routing\\ \mdseries (M2 Wardrop UE, SO, PoA)};
-    \node[block, right=of m2] (m3) {Repeated Interactions\\ \mdseries (M3 Folk Theorem, $\delta^*$)};
-    \node[block, right=of m3] (m4) {Adaptive Learning\\ \mdseries (M4 Regret Matching, Q-L)};
+    
+    \node[block, below=1.0cm of m1] (m3) {Repeated Interactions\\ \mdseries (M3 Folk Theorem, $\delta^*$)};
+    \node[block, below=1.0cm of m2] (m4) {Adaptive Learning\\ \mdseries (M4 Regret Matching, Q-Learning)};
 
-    \node[core, below=1.1cm of $(m1)!0.5!(m2)$] (m5) {Mechanism Design \& Tolls\\ \mdseries (M5 VCG Auctions, Pigou)};
-    \node[core, below=1.1cm of $(m3)!0.5!(m4)$] (m6) {Cooperative Coalitions\\ \mdseries (M6 Core LP, Shapley)};
+    \node[core, below=1.0cm of m3] (m5) {Mechanism Design \& Tolls\\ \mdseries (M5 VCG Auctions, Pigou)};
+    \node[core, below=1.0cm of m4] (m6) {Cooperative Coalitions\\ \mdseries (M6 Core LP, Shapley)};
 
-    \node[dash, below=0.9cm of $(m5)!0.5!(m6)$] (dash) {RideGT Interactive Engine\\ \mdseries Streamlit UI \& Automated Validation};
+    \node[dash, below=1.0cm of $(m5)!0.5!(m6)$] (dash) {RideGT Interactive Engine\\ \mdseries Streamlit Dashboard \& Validation Suite};
 
     \draw[arrow] (m1) -- (m2);
-    \draw[arrow] (m2) -- (m5);
+    \draw[arrow] (m2) -- (m4);
     \draw[arrow] (m3) -- (m4);
+    \draw[arrow] (m3) -- (m5);
     \draw[arrow] (m4) -- (m6);
     \draw[arrow] (m5) -- (dash);
     \draw[arrow] (m6) -- (dash);
-    \draw[arrow] (m2.south) -- (dash.north);
 \end{tikzpicture}
-\caption{Architectural topology of the RideGT framework. Non-cooperative, repeated, and learning paradigms feed spatial network assignment, mechanism design, and cooperative bargaining engines, surfaced via an interactive unified execution interface.}
+\caption{Architectural topology of the RideGT framework. Modules model non-cooperative, extensive, network, repeated, adaptive, incentive-compatible, and cooperative market dimensions.}
 \label{fig:architecture}
-\end{figure*}
+\end{figure}
 
 \section{System Architecture \& Modules}
 RideGT is engineered in Python with an architectural separation between analytical game solvers, numerical optimization routines, and interactive presentation surfaces. Fig.~\ref{fig:architecture} outlines the information flow across the six functional engines.
@@ -113,59 +137,59 @@ The game is discretized across grid points $\mathcal{P}_i = \{p_{i,1}, \dots, p_
 \subsection{Extensive-Form Games \& Information (M1B)}
 Dynamic dispatch decisions occur sequentially under demand uncertainty. M1B models this via an extensive-form game with a Move of Nature $\theta \in \{\text{High Demand}, \text{Low Demand}\}$ occurring with probability $P(\text{High}) = \gamma$.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-    scale=0.85, transform shape,
-    decision/.style={circle, draw=blue!80!black, fill=blue!15, thick, inner sep=1.5pt, minimum size=6mm, font=\scriptsize\bfseries},
-    nature/.style={circle, draw=orange!80!black, fill=orange!25, thick, inner sep=1.5pt, minimum size=6mm, font=\scriptsize\bfseries},
-    terminal/.style={rectangle, draw=gray!70!black, fill=gray!10, rounded corners=2pt, inner sep=2pt, font=\tiny},
-    edge label/.style={font=\tiny, midway, fill=white, inner sep=1pt}
+    scale=0.95, transform shape,
+    decision/.style={circle, draw=blue!80!black, fill=blue!15, thick, inner sep=2pt, minimum size=7mm, font=\small\bfseries},
+    nature/.style={circle, draw=orange!80!black, fill=orange!25, thick, inner sep=2pt, minimum size=7mm, font=\small\bfseries},
+    terminal/.style={rectangle, draw=gray!70!black, fill=gray!10, rounded corners=3pt, inner sep=3pt, font=\footnotesize},
+    edge label/.style={font=\footnotesize, midway, fill=white, inner sep=2pt}
 ]
     % Nature root
     \node[nature] (N) at (0,0) {$\mathcal{N}$};
     
     % Stage 1: Platform
-    \node[decision] (P1) at (-2.2,-1.3) {$P_1$};
-    \node[decision] (P2) at (2.2,-1.3) {$P_2$};
+    \node[decision] (P1) at (-3.2,-1.6) {$P_1$};
+    \node[decision] (P2) at (3.2,-1.6) {$P_2$};
     
     % Stage 2: Driver
-    \node[decision] (D1) at (-3.2,-2.7) {$D_1$};
-    \node[decision] (D2) at (-1.2,-2.7) {$D_2$};
-    \node[decision] (D3) at (1.2,-2.7) {$D_3$};
-    \node[decision] (D4) at (3.2,-2.7) {$D_4$};
+    \node[decision] (D1) at (-4.6,-3.4) {$D_1$};
+    \node[decision] (D2) at (-1.8,-3.4) {$D_2$};
+    \node[decision] (D3) at (1.8,-3.4) {$D_3$};
+    \node[decision] (D4) at (4.6,-3.4) {$D_4$};
     
     % Terminals
-    \node[terminal] (T1) at (-3.7,-3.9) {$(12,8)$};
-    \node[terminal] (T2) at (-2.7,-3.9) {$(4,2)$};
-    \node[terminal] (T3) at (-1.7,-3.9) {$(6,5)$};
-    \node[terminal] (T4) at (-0.7,-3.9) {$(2,1)$};
-    \node[terminal] (T5) at (0.7,-3.9) {$(8,4)$};
-    \node[terminal] (T6) at (1.7,-3.9) {$(2,1)$};
-    \node[terminal] (T7) at (2.7,-3.9) {$(3,2)$};
-    \node[terminal] (T8) at (3.7,-3.9) {$(1,0)$};
+    \node[terminal] (T1) at (-5.3,-5.0) {$(12,8)$};
+    \node[terminal] (T2) at (-3.9,-5.0) {$(4,2)$};
+    \node[terminal] (T3) at (-2.5,-5.0) {$(6,5)$};
+    \node[terminal] (T4) at (-1.1,-5.0) {$(2,1)$};
+    \node[terminal] (T5) at (1.1,-5.0) {$(8,4)$};
+    \node[terminal] (T6) at (2.5,-5.0) {$(2,1)$};
+    \node[terminal] (T7) at (3.9,-5.0) {$(3,2)$};
+    \node[terminal] (T8) at (5.3,-5.0) {$(1,0)$};
 
     % Edges
-    \draw[-Latex] (N) -- (P1) node[edge label, above left] {$\text{High } (\gamma)$};
-    \draw[-Latex] (N) -- (P2) node[edge label, above right] {$\text{Low } (1-\gamma)$};
+    \draw[-Latex, thick] (N) -- (P1) node[edge label, above left] {$\text{High } (\gamma)$};
+    \draw[-Latex, thick] (N) -- (P2) node[edge label, above right] {$\text{Low } (1-\gamma)$};
 
-    \draw[-Latex] (P1) -- (D1) node[edge label, left] {Surge};
-    \draw[-Latex] (P1) -- (D2) node[edge label, right] {Base};
-    \draw[-Latex] (P2) -- (D3) node[edge label, left] {Surge};
-    \draw[-Latex] (P2) -- (D4) node[edge label, right] {Base};
+    \draw[-Latex, thick] (P1) -- (D1) node[edge label, left] {Surge};
+    \draw[-Latex, thick] (P1) -- (D2) node[edge label, right] {Base};
+    \draw[-Latex, thick] (P2) -- (D3) node[edge label, left] {Surge};
+    \draw[-Latex, thick] (P2) -- (D4) node[edge label, right] {Base};
 
-    \draw[-Latex] (D1) -- (T1) node[edge label, left] {Acc};
-    \draw[-Latex] (D1) -- (T2) node[edge label, right] {Rej};
-    \draw[-Latex] (D2) -- (T3) node[edge label, left] {Acc};
-    \draw[-Latex] (D2) -- (T4) node[edge label, right] {Rej};
-    \draw[-Latex] (D3) -- (T5) node[edge label, left] {Acc};
-    \draw[-Latex] (D3) -- (T6) node[edge label, right] {Rej};
-    \draw[-Latex] (D4) -- (T7) node[edge label, left] {Acc};
-    \draw[-Latex] (D4) -- (T8) node[edge label, right] {Rej};
+    \draw[-Latex, thick] (D1) -- (T1) node[edge label, left] {Acc};
+    \draw[-Latex, thick] (D1) -- (T2) node[edge label, right] {Rej};
+    \draw[-Latex, thick] (D2) -- (T3) node[edge label, left] {Acc};
+    \draw[-Latex, thick] (D2) -- (T4) node[edge label, right] {Rej};
+    \draw[-Latex, thick] (D3) -- (T5) node[edge label, left] {Acc};
+    \draw[-Latex, thick] (D3) -- (T6) node[edge label, right] {Rej};
+    \draw[-Latex, thick] (D4) -- (T7) node[edge label, left] {Acc};
+    \draw[-Latex, thick] (D4) -- (T8) node[edge label, right] {Rej};
 
     % Information set for driver under imperfect info
     \draw[dashed, red!80!black, thick] (D1) to[bend left=15] (D3);
-    \node[font=\tiny, color=red!80!black] at (0,-2.3) {Info Set $\mathcal{I}_D$};
+    \node[font=\footnotesize, color=red!80!black] at (0,-2.8) {Info Set $\mathcal{I}_D$};
 \end{tikzpicture}
 \caption{Extensive-form dispatch signaling tree. The dashed line denotes the driver information set $\mathcal{I}_D$ when surge pricing signals are imperfectly informative of underlying true realization $\theta$.}
 \label{fig:tree}
@@ -216,6 +240,31 @@ The systemic inefficiency caused by selfish decentralized navigation is quantifi
 \end{equation}
 RideGT implements the Frank-Wolfe convex optimization algorithm~\cite{b6} to compute exact UE and SO flow vectors.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    scale=0.9, transform shape,
+    vertex/.style={circle, draw=blue!80!black, fill=blue!10, thick, minimum size=1.1cm, font=\bfseries},
+    link/.style={-Latex, thick},
+    linklabel/.style={font=\footnotesize, fill=white, inner sep=1.5pt}
+]
+    \node[vertex] (O) at (0, 1.5) {$O$};
+    \node[vertex] (A) at (4, 3) {$A$};
+    \node[vertex] (B) at (4, 0) {$B$};
+    \node[vertex] (D) at (8, 1.5) {$D$};
+
+    \draw[link] (O) -- (A) node[linklabel, above left=2pt] {$t_{OA}(x) = 10x$};
+    \draw[link] (O) -- (B) node[linklabel, below left=2pt] {$t_{OB}(x) = 50 + x$};
+    \draw[link] (A) -- (D) node[linklabel, above right=2pt] {$t_{AD}(x) = 50 + x$};
+    \draw[link] (B) -- (D) node[linklabel, below right=2pt] {$t_{BD}(x) = 10x$};
+    
+    % Braess Shortcut
+    \draw[link, dashed, red!80!black, very thick] (A) -- (B) node[linklabel, color=red!80!black, midway, right=2pt] {Shortcut $t_{AB} = 0$};
+\end{tikzpicture}
+\caption{Braess's Paradox Network Topology. Adding the dashed cross-connector $A \to B$ creates an inefficient Wardrop equilibrium where commute times increase from 83 to 92 minutes unless regulated via Pigouvian tolls.}
+\label{fig:braess_network}
+\end{figure}
+
 \begin{algorithmic}[1]
 \STATE \textbf{Initialize:} Set $x^{(0)}$ via all-or-nothing assignment on $t_e(0)$. Set $k=0$.
 \WHILE{$\text{Relative Gap} > \epsilon_{\text{tol}}$}
@@ -250,6 +299,23 @@ Cooperation forms a Subgame Perfect Nash Equilibrium under the Friedman Folk The
 \label{eq:delta_star}
 \end{equation}
 RideGT calculates $\delta^*$ across user-defined asymmetric cost structures and verifies the minmax threat bounds for sustained stability.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    state/.style={rectangle, draw=blue!80!black, fill=blue!10, rounded corners=5pt, thick, minimum width=3.8cm, minimum height=1.3cm, align=center, font=\small\bfseries},
+    edge/.style={-Latex, thick}
+]
+    \node[state] (coop) at (0,0) {Cooperative Surge\\ \mdseries Stage Profit: $\pi^C$};
+    \node[state] (punish) at (7,0) {Bertrand Punishment\\ \mdseries Stage Profit: $\pi^P$};
+
+    \draw[edge] (coop) to[bend left=25] node[midway, above, font=\footnotesize] {Defection $(\pi_i = \pi^D)$} (punish);
+    \draw[edge] (coop) to[loop above] node[above, font=\footnotesize] {Sustain ($\delta \ge \delta^*$)} (coop);
+    \draw[edge] (punish) to[loop above] node[above, font=\footnotesize] {Permanent War (Grim)} (punish);
+\end{tikzpicture}
+\caption{Grim Trigger Collusive Enforcement State Machine. A single unilateral defection permanently transitions both platforms to the zero-economic-profit Bertrand punishment state.}
+\label{fig:grim_trigger}
+\end{figure}
 
 \subsection{Evolutionary \& Adaptive Learning (M4)}
 Drivers and riders adapt their strategies through iterative day-to-day interactions. M4 implements two distinct adaptive learning paradigms:
@@ -289,6 +355,25 @@ p_i(\hat{v}) = \max_{x \in \mathcal{X}_{-i}} \sum_{j \neq i} \hat{v}_j x_j - \su
 \end{equation}
 representing the exact externality rider $i$ imposes on all other market participants~\cite{b10}.
 
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    stepnode/.style={rectangle, draw=purple!80!black, fill=purple!10, rounded corners=4pt, thick, minimum width=2.8cm, minimum height=1.0cm, align=center, font=\footnotesize\bfseries},
+    arrow/.style={-Latex, thick, color=gray!80!black}
+]
+    \node[stepnode] (bids) at (0,0) {Private Bids\\ \mdseries $\hat{v}_1, \dots, \hat{v}_N$};
+    \node[stepnode] (welfare) at (3.5,0) {Max Welfare\\ \mdseries Select Top $K$};
+    \node[stepnode] (extern) at (7.0,0) {Clarke Pivot\\ \mdseries Externality $p_i$};
+    \node[stepnode] (alloc) at (10.5,0) {Truthful IC\\ \mdseries Surplus $v_i - p_i$};
+
+    \draw[arrow] (bids) -- (welfare);
+    \draw[arrow] (welfare) -- (extern);
+    \draw[arrow] (extern) -- (alloc);
+\end{tikzpicture}
+\caption{VCG Truthful Auction Computational Pipeline. Riders report valuations; the mechanism selects top-$K$ bids to maximize social surplus and charges each winner the opportunity cost imposed on excluded bidders.}
+\label{fig:vcg_pipeline}
+\end{figure}
+
 \subsubsection{Pigouvian Congestion Pricing}
 To align selfish decentralized Wardrop equilibrium flow $x^{\text{UE}}$ with the system optimum $x^{\text{SO}}$, RideGT computes optimal link tolls:
 \begin{equation}
@@ -316,11 +401,10 @@ The unique imputation vector $\phi(v)$ satisfying the axioms of Efficiency, Symm
 \end{equation}
 RideGT computes exact combinatorial Shapley values and evaluates coalition subadditivity / superadditivity metrics.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \caption{Mathematical Specification of RideGT Modules}
 \label{tab:modules}
 \centering
-\scriptsize
 \begin{tabular}{lll}
 \toprule
 \textbf{Module} & \textbf{Economic Paradigm} & \textbf{Primary Solution Concept} \\
@@ -340,11 +424,10 @@ M6  & Coalition Formation & LP Core Feasibility, Shapley Value \\
 \section{Experimental Results \& Validation}
 RideGT includes a comprehensive validation suite consisting of 33 end-to-end integration and mathematical invariance tests. Below we highlight key empirical findings generated by the simulation engine.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \caption{Braess's Paradox Network Assignment Results}
 \label{tab:braess}
 \centering
-\scriptsize
 \begin{tabular}{lccc}
 \toprule
 \textbf{Metric} & \textbf{Without Link} & \textbf{With Shortcut (UE)} & \textbf{With Pigou Toll} \\
@@ -365,7 +448,7 @@ We examine Braess's canonical transport network comprising four nodes $\{O, A, B
 \begin{equation}
 t_{OA}(x) = 10x, \quad t_{BD}(x) = 10x, \quad t_{OB}(x) = 50 + x, \quad t_{AD}(x) = 50 + x
 \end{equation}
-A zero-latency bidirectional connector $AD$ with $t_{AD}(x) = 0$ is introduced. As detailed in Table~\ref{tab:braess}, decentralized selfish routing funnels all 6.0 units of demand onto the new cross-path $O \to A \to B \to D$. Consequently, the average individual commute time degrades from 83.0 minutes to 92.0 minutes, producing an endogenous Price of Anarchy of $1.108$.
+A zero-latency bidirectional connector $AD$ with $t_{AD}(x) = 0$ is introduced. As detailed in Table~\ref{tab:braess} and Fig.~\ref{fig:braess_network}, decentralized selfish routing funnels all 6.0 units of demand onto the new cross-path $O \to A \to B \to D$. Consequently, the average individual commute time degrades from 83.0 minutes to 92.0 minutes, producing an endogenous Price of Anarchy of $1.108$.
 
 Applying RideGT's Module M5 Pigouvian toll operator computes an optimal link penalty of $\tau_{AB}^* = 18.00$. When this toll is levied, selfish drivers self-equilibrate symmetrically between the upper and lower corridors, restoring total latency to 83.0 and driving PoA back to precisely $1.000$.
 
@@ -374,10 +457,10 @@ Simulating asymmetric duopoly pricing with payoffs $\pi^C = 10.0$, $\pi^D = 15.0
 \begin{equation}
 \delta^* = \frac{15.0 - 10.0}{15.0 - 2.0} = \frac{5.0}{13.0} \approx 0.3846
 \end{equation}
-For discount factors $\delta \ge 0.385$, sustained cooperative surge pricing is sustainable. When $\delta < 0.385$, the threat of retribution fails to discipline defection, precipitating immediate market-wide price wars.
+For discount factors $\delta \ge 0.385$, sustained cooperative surge pricing is sustainable (Fig.~\ref{fig:grim_trigger}). When $\delta < 0.385$, the threat of retribution fails to discipline defection, precipitating immediate market-wide price wars.
 
 \subsection{Incentive Compatibility of VCG Dispatch (M5)}
-In a simulated bottleneck with $K=3$ available vehicles and $N=5$ riders holding true valuations $v = [10.0, 8.5, 6.0, 4.0, 2.0]$, riders 1, 2, and 3 win slots. Under the Clarke pivot payment rule (\ref{eq:vcg}):
+In a simulated bottleneck with $K=3$ available vehicles and $N=5$ riders holding true valuations $v = [10.0, 8.5, 6.0, 4.0, 2.0]$, riders 1, 2, and 3 win slots (Fig.~\ref{fig:vcg_pipeline}). Under the Clarke pivot payment rule (\ref{eq:vcg}):
 \begin{equation}
 p_1 = (8.5 + 6.0 + 4.0) - (8.5 + 6.0) = 4.0
 \end{equation}
